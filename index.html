@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>預約服務網站</title>
+
+<style>
+    :root {
+        --radius: 12px;
+        --primary: #2a7ae4;
+        --bg: #f7f9fc;
+        --card: white;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background: var(--primary);
+        padding: 16px;
+        color: white;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .container {
+        max-width: 650px;
+        margin: 20px auto;
+        background: var(--card);
+        padding: 25px;
+        border-radius: var(--radius);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-top: 0;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border: 1px solid #ccc;
+        border-radius: var(--radius);
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 18px;
+        background: var(--primary);
+        border: none;
+        color: white;
+        font-size: 18px;
+        border-radius: var(--radius);
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    .success {
+        background: #e1ffd9;
+        border-left: 5px solid #4caf50;
+        padding: 12px;
+        border-radius: var(--radius);
+        margin-bottom: 15px;
+        display: none;
+    }
+</style>
+
+</head>
+<body>
+
+<header>預約服務網站</header>
+
+<div class="container">
+
+    <div class="success" id="successBox">
+        已成功送出預約，我們將盡快與您聯繫！
+    </div>
+
+    <h2>線上預約</h2>
+
+    <label>姓名：</label>
+    <input type="text" id="name">
+
+    <label>聯絡電話：</label>
+    <input type="text" id="phone">
+
+    <label>服務項目：</label>
+    <select id="service">
+        <option value="諮詢">諮詢</option>
+        <option value="預約說明">預約說明</option>
+        <option value="到府服務">到府服務</option>
+    </select>
+
+    <label>預約日期：</label>
+    <input type="date" id="date">
+
+    <label>備註：</label>
+    <textarea id="note" rows="4"></textarea>
+
+    <button onclick="submitForm()">送出預約</button>
+</div>
+
+<script>
+    function submitForm() {
+        const name = document.getElementById('name').value;
+        const phone = doc
